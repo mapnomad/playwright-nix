@@ -76,9 +76,14 @@ async function fetchJSON(
   url: string,
   headers: Record<string, string> = {},
 ): Promise<any> {
+  const auth: Record<string, string> = {};
+  if (process.env.GITHUB_TOKEN && new URL(url).hostname === "api.github.com") {
+    auth.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
+  }
   const res = await fetch(url, {
     headers: {
       "User-Agent": "playwright-nix",
+      ...auth,
       ...headers,
     },
   });
@@ -336,40 +341,64 @@ function resolveGitSha(
   die(`Could not resolve git SHA for ${version} in ${repoUrl}`);
 }
 
+interface BrowsersManifest {
+  browsers: Array<{
+    name: string;
+    revision: string | number;
+    browserVersion?: string;
+    installByDefault?: boolean;
+  }>;
+}
+
+function isCommitSha(s: string): boolean {
+  return /^[0-9a-f]{40}$/.test(s);
+}
+
 async function getBrowsersJson(
   coreVersionKey: string,
   playwrightSha?: string,
-): Promise<any> {
+): Promise<BrowsersManifest> {
+  // A core key that is a commit SHA is not an npm version; use GitHub directly.
+  if (!playwrightSha && isCommitSha(coreVersionKey)) {
+    playwrightSha = coreVersionKey;
+  }
   // Fetch browsers.json from npm playwright-core tarball.
-  try {
-    const meta = await fetchJSON(
-      `https://registry.npmjs.org/playwright-core/${coreVersionKey}`,
-    );
-    const tarballUrl = meta.dist?.tarball;
-    if (tarballUrl) {
-      log(
-        `fetching package/browsers.json from npm playwright-core@${coreVersionKey}...`,
+  if (!isCommitSha(coreVersionKey)) {
+    try {
+      const meta = await fetchJSON(
+        `https://registry.npmjs.org/playwright-core/${coreVersionKey}`,
       );
-      const tmpDir = fs.mkdtempSync(path.join("/tmp", "pw-core-"));
-      try {
-        const tarPath = path.join(tmpDir, "core.tgz");
-        const curlRes = spawnSync("curl", ["-fsSL", tarballUrl, "-o", tarPath]);
-        if (curlRes.status === 0) {
-          const tarRes = spawnSync(
-            "tar",
-            ["-zxOf", tarPath, "package/browsers.json"],
-            { encoding: "utf8" },
-          );
-          if (tarRes.status === 0 && tarRes.stdout) {
-            return JSON.parse(tarRes.stdout);
+      const tarballUrl = meta.dist?.tarball;
+      if (tarballUrl) {
+        log(
+          `fetching package/browsers.json from npm playwright-core@${coreVersionKey}...`,
+        );
+        const tmpDir = fs.mkdtempSync(path.join("/tmp", "pw-core-"));
+        try {
+          const tarPath = path.join(tmpDir, "core.tgz");
+          const curlRes = spawnSync("curl", [
+            "-fsSL",
+            tarballUrl,
+            "-o",
+            tarPath,
+          ]);
+          if (curlRes.status === 0) {
+            const tarRes = spawnSync(
+              "tar",
+              ["-zxOf", tarPath, "package/browsers.json"],
+              { encoding: "utf8" },
+            );
+            if (tarRes.status === 0 && tarRes.stdout) {
+              return JSON.parse(tarRes.stdout);
+            }
           }
+        } finally {
+          fs.rmSync(tmpDir, { recursive: true, force: true });
         }
-      } finally {
-        fs.rmSync(tmpDir, { recursive: true, force: true });
       }
+    } catch {
+      // Fall back to GitHub
     }
-  } catch {
-    // Fall back to GitHub
   }
 
   if (playwrightSha) {
@@ -404,6 +433,17 @@ async function ensureBrowsers(
   log(`resolving browsers for core key: ${coreVersionKey}`);
   const rawBrowsers = await getBrowsersJson(coreVersionKey, playwrightSha);
 
+  lock.coreSets[coreVersionKey] = recordBrowsers(rawBrowsers, lock);
+}
+
+/**
+ * Records every supported browser revision of a browsers.json in the lockfile
+ * (hashes and archive URLs per system) and returns the browser-to-revision map.
+ */
+function recordBrowsers(
+  rawBrowsers: BrowsersManifest,
+  lock: Lockfile,
+): Record<string, string> {
   const coreSet: Record<string, string> = {};
 
   for (const b of rawBrowsers.browsers) {
@@ -444,7 +484,7 @@ async function ensureBrowsers(
     lock.browsers[name][revision] = entry;
   }
 
-  lock.coreSets[coreVersionKey] = coreSet;
+  return coreSet;
 }
 
 // ==========================================
@@ -641,37 +681,7 @@ async function syncDotnet(
   }
 
   const coreKey = `dotnet-${version}`;
-  const coreSet: Record<string, string> = {};
-
-  for (const b of browsersJson.browsers) {
-    if (b.installByDefault === false || !SUPPORTED_BROWSERS.includes(b.name)) {
-      continue;
-    }
-    const name = b.name;
-    const revision = String(b.revision);
-    const browserVersion = b.browserVersion;
-    coreSet[name] = revision;
-
-    if (!lock.browsers[name]) lock.browsers[name] = {};
-    if (!lock.browsers[name][revision]) {
-      log(`new browser revision detected in dotnet: ${name}-${revision}`);
-      const hashes: Record<string, string> = {};
-      for (const sys of SUPPORTED_SYSTEMS) {
-        const { url, stripRoot } = getBrowserUrl(
-          name,
-          revision,
-          browserVersion,
-          sys,
-        );
-        hashes[sys] = prefetchFetchzip(url, stripRoot);
-      }
-      const entry: any = { hashes };
-      if (browserVersion) entry.browserVersion = browserVersion;
-      lock.browsers[name][revision] = entry;
-    }
-  }
-
-  lock.coreSets[coreKey] = coreSet;
+  lock.coreSets[coreKey] = recordBrowsers(browsersJson, lock);
   const packageHash = prefetchFetchzip(nupkgUrl, false);
 
   lock.tools.dotnet.versions[version] = {
@@ -715,7 +725,11 @@ async function syncPython(
   if (!driverVersion)
     die(`Could not resolve driver_version for python playwright@${version}`);
 
-  await ensureBrowsers(driverVersion, lock);
+  await ensureBrowsers(
+    driverVersion,
+    lock,
+    isCommitSha(driverVersion) ? driverVersion : undefined,
+  );
 
   const ghTarball = `https://github.com/microsoft/playwright-python/archive/v${version}.tar.gz`;
   const srcHash = prefetchFile(ghTarball, true);

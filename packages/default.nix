@@ -84,7 +84,7 @@ let
 
   mkCamoufoxPlaywrightCli =
     camoufox:
-    pkgs.callPackage ./camoufox-playwright-cli.nix { } {
+    pkgs.callPackage ./camoufox-cli.nix { } {
       inherit camoufox;
       playwrightCli = cliOutputs.playwright-cli;
     };

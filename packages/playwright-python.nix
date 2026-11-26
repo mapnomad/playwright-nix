@@ -93,15 +93,12 @@ python3Packages.buildPythonPackage {
     setuptools-scm
   ];
 
-  pythonRelaxDeps = [
-    "greenlet"
-    "pyee"
-  ];
+  # Playwright 1.65 dropped the pyee runtime dependency.
+  pythonRelaxDeps = lib.optionals (lib.versionOlder version "1.65.0") [ "pyee" ] ++ [ "greenlet" ];
 
-  dependencies = with python3Packages; [
-    greenlet
-    pyee
-  ];
+  dependencies =
+    with python3Packages;
+    [ greenlet ] ++ lib.optionals (lib.versionOlder version "1.65.0") [ pyee ];
 
   doCheck = false;
   pythonImportsCheck = [ "playwright" ];
