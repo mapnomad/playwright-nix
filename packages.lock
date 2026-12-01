@@ -180,7 +180,7 @@
       }
     },
     "node": {
-      "latest": "1.65.1",
+      "latest": "1.65.2",
       "versions": {
         "1.59.1": {
           "core": "1.60.0-alpha-1774999321000",
@@ -241,6 +241,12 @@
           "packageSha": "bbd948344ea9a60bf1e6f125c02ca99b2b51593b",
           "packageHash": "sha256-jMdEdo6a+5S9BTINE1oSxjgiDgI4lI3x1X9RIHmoxsw=",
           "coreHash": "sha256-l6aLvtInu2Z69qr30q307zFtNkgZl46eGSpK4xMKC2A="
+        },
+        "1.65.2": {
+          "core": "1.65.2",
+          "packageSha": "be480cb5adbb37990e8c7042025ae2dedfdc330a",
+          "packageHash": "sha256-BjR8at8PthAODKjNwAOKjc5tRXERnnotqXR9A/nmNcQ=",
+          "coreHash": "sha256-E4Ob4lLA/IiHl/KclFBX6T1CSrO2LbfXX9Ko76H6PmU="
         }
       }
     },
@@ -720,6 +726,13 @@
       "ffmpeg": "1013"
     },
     "bbd948344ea9a60bf1e6f125c02ca99b2b51593b": {
+      "chromium": "1255",
+      "chromium-headless-shell": "1255",
+      "firefox": "1572",
+      "webkit": "2388",
+      "ffmpeg": "1013"
+    },
+    "1.65.2": {
       "chromium": "1255",
       "chromium-headless-shell": "1255",
       "firefox": "1572",
