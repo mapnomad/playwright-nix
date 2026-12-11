@@ -2,7 +2,7 @@
   "version": 1,
   "tools": {
     "cli": {
-      "latest": "0.1.25",
+      "latest": "0.1.26",
       "versions": {
         "0.1.5": {
           "core": "1.60.0-alpha-1775237291000",
@@ -93,11 +93,17 @@
           "packageSha": "c872a33cec77fa03c28fa7c6d1ad99d15d04ce42",
           "srcHash": "sha256-WCtATa/1WKl7XJxvgrbgslKdH0vh4Bf/p6VX3nGC9rQ=",
           "npmDepsHash": "sha256-sewzAMYMgoJTIwK/Jlejhlxh3dyozlAzfD2czioCWAo="
+        },
+        "0.1.26": {
+          "core": "1.66.0-alpha-2026-12-10",
+          "packageSha": "9d4d8e9a9070b2cb3438e64477b2f2674f52bce0",
+          "srcHash": "sha256-QU3fsjBJeyiLiOxK/AukHuSJ+rc6Bd8ww7T2bN+8rLc=",
+          "npmDepsHash": "sha256-w8pdZyJ3LOghb/ddl1vQs1T3UwaOi4qXKCROsRON2sY="
         }
       }
     },
     "mcp": {
-      "latest": "0.0.86",
+      "latest": "0.0.87",
       "versions": {
         "0.0.70": {
           "core": "1.60.0-alpha-1774999321000",
@@ -176,11 +182,17 @@
           "packageSha": "2337aff0213d28db41d3e3daf48cee19b3d0bd82",
           "srcHash": "sha256-A5JMAsY5f9wxen1u+oVDNQL3l7M+VqSiGnxpkqaX74g=",
           "npmDepsHash": "sha256-wU/ePAWr+1snpICE7JJlvFISjzYlphjz6z4GlF+droA="
+        },
+        "0.0.87": {
+          "core": "1.66.0-alpha-2026-12-10",
+          "packageSha": "a01a6ab31664b05cae989d2037fa3aa373002f46",
+          "srcHash": "sha256-kYh099EgKnF9q+utAeKRwjdH4brJLiRWy3sn54ccODU=",
+          "npmDepsHash": "sha256-BT7SSz54Vh6gVIdQPjGSPf7VPQK943Vey6zRfp14nhM="
         }
       }
     },
     "node": {
-      "latest": "1.65.2",
+      "latest": "1.66.0",
       "versions": {
         "1.59.1": {
           "core": "1.60.0-alpha-1774999321000",
@@ -247,6 +259,12 @@
           "packageSha": "be480cb5adbb37990e8c7042025ae2dedfdc330a",
           "packageHash": "sha256-BjR8at8PthAODKjNwAOKjc5tRXERnnotqXR9A/nmNcQ=",
           "coreHash": "sha256-E4Ob4lLA/IiHl/KclFBX6T1CSrO2LbfXX9Ko76H6PmU="
+        },
+        "1.66.0": {
+          "core": "1.66.0",
+          "packageSha": "3c14ce782706e0a5c474a7034e5eafbd4fe0b7a4",
+          "packageHash": "sha256-1GEa5PdvPn5sqJe8RYcPaEQz/SZZXtG8yBqk0n9KNC8=",
+          "coreHash": "sha256-LB5ItbK7VQjO3geVvbSo3w2RIdiCYei8X2LvA+jUKpI="
         }
       }
     },
@@ -292,7 +310,7 @@
       }
     },
     "python": {
-      "latest": "1.65.3",
+      "latest": "1.66.0",
       "versions": {
         "1.58.0": {
           "core": "1.58.0",
@@ -412,6 +430,20 @@
             "x86_64-linux": "https://files.pythonhosted.org/packages/83/c3/a8f0cdfb74f3f003cef75d542043a051927ba13d9d32d1d4852601bff53e/playwright-1.65.3-py3-none-manylinux1_x86_64.whl",
             "aarch64-linux": "https://files.pythonhosted.org/packages/68/82/66829d7dd832368e02dba6345b3ee0efe5f8e1d00a9d74056dc256455fec/playwright-1.65.3-py3-none-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
             "aarch64-darwin": "https://files.pythonhosted.org/packages/1e/f7/72b7ba0e8b7ce85e8648fb5292ebbd8f9981d87dbd081dcb071d3eb9c8e6/playwright-1.65.3-py3-none-macosx_11_0_arm64.whl"
+          }
+        },
+        "1.66.0": {
+          "core": "3c14ce782706e0a5c474a7034e5eafbd4fe0b7a4",
+          "srcHash": "sha256-+H3wwxesKFp1XoTLu5KNy2tuxUGNAU1h8j+00v6QgGY=",
+          "driverHashes": {
+            "x86_64-linux": "sha256-YLjNUTgEqOyUloNq1R1SQ0AA26l0h9WUVgL9/KwpaFQ=",
+            "aarch64-linux": "sha256-M/Svq2gUamTvNh3gcU1v3PY839xipvdWKC03N2V4e6o=",
+            "aarch64-darwin": "sha256-8iCe7o38CMbQ95RCD2tUChRbUEziAYSvRW0gca864z4="
+          },
+          "driverUrls": {
+            "x86_64-linux": "https://files.pythonhosted.org/packages/ac/30/4b038b65230a3a1775469c45b8329fff12edd1732b31a3af5af4a38ca6ab/playwright-1.66.0-py3-none-manylinux1_x86_64.whl",
+            "aarch64-linux": "https://files.pythonhosted.org/packages/60/19/1c6a627dfb336669a05bf7aab6ffb381befeae6fd15ce3520ed9c872469e/playwright-1.66.0-py3-none-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
+            "aarch64-darwin": "https://files.pythonhosted.org/packages/8d/61/7c70264114d9a465261ad6c8d2ec9d57084e9ed102483e0b427c0b51a5ab/playwright-1.66.0-py3-none-macosx_11_0_arm64.whl"
           }
         }
       }
@@ -770,6 +802,27 @@
       "firefox": "1572",
       "webkit": "2388",
       "ffmpeg": "1013"
+    },
+    "1.66.0-alpha-2026-12-10": {
+      "chromium": "1259",
+      "chromium-headless-shell": "1259",
+      "firefox": "1586",
+      "webkit": "2405",
+      "ffmpeg": "1013"
+    },
+    "1.66.0": {
+      "chromium": "1259",
+      "chromium-headless-shell": "1259",
+      "firefox": "1586",
+      "webkit": "2405",
+      "ffmpeg": "1013"
+    },
+    "3c14ce782706e0a5c474a7034e5eafbd4fe0b7a4": {
+      "chromium": "1259",
+      "chromium-headless-shell": "1259",
+      "firefox": "1586",
+      "webkit": "2405",
+      "ffmpeg": "1013"
     }
   },
   "browsers": {
@@ -994,6 +1047,19 @@
           "aarch64-darwin": "https://cdn.playwright.dev/builds/cft/159.0.8154.6/mac-arm64/chrome-mac-arm64.zip"
         },
         "browserVersion": "159.0.8154.6"
+      },
+      "1259": {
+        "hashes": {
+          "x86_64-linux": "sha256-UkDj6U5nbAOSaN0iJ8IvoiiyPoAKSdMZEldeOa72d2U=",
+          "aarch64-linux": "sha256-395cca3yOC50CYqoRx5kAE2WB9fJ2ueQiFloSbJgCBM=",
+          "aarch64-darwin": "sha256-xcx9ZtS5GNm1PAFraObhBQEPYykp1y0M2iZlwqgVQoI="
+        },
+        "urls": {
+          "x86_64-linux": "https://cdn.playwright.dev/builds/cft/160.0.8195.19/linux64/chrome-linux64.zip",
+          "aarch64-linux": "https://cdn.playwright.dev/builds/cft/160.0.8195.19/linux-arm64/chrome-linux-arm64.zip",
+          "aarch64-darwin": "https://cdn.playwright.dev/builds/cft/160.0.8195.19/mac-arm64/chrome-mac-arm64.zip"
+        },
+        "browserVersion": "160.0.8195.19"
       }
     },
     "chromium-headless-shell": {
@@ -1217,6 +1283,19 @@
           "aarch64-darwin": "https://cdn.playwright.dev/builds/cft/159.0.8154.6/mac-arm64/chrome-headless-shell-mac-arm64.zip"
         },
         "browserVersion": "159.0.8154.6"
+      },
+      "1259": {
+        "hashes": {
+          "x86_64-linux": "sha256-lRkMpEapC7eRnq+o0PU9jK3HlVUTwuGasOhgQbNCxG4=",
+          "aarch64-linux": "sha256-1U5j5zVs1KWU98bujt34CqlS6BrXXqP/RYdJMgyDj+U=",
+          "aarch64-darwin": "sha256-okHyrlc1TNC1PRRO7ooibPUEOH+JKGdh+X5NbY+oAv8="
+        },
+        "urls": {
+          "x86_64-linux": "https://cdn.playwright.dev/builds/cft/160.0.8195.19/linux64/chrome-headless-shell-linux64.zip",
+          "aarch64-linux": "https://cdn.playwright.dev/builds/cft/160.0.8195.19/linux-arm64/chrome-headless-shell-linux-arm64.zip",
+          "aarch64-darwin": "https://cdn.playwright.dev/builds/cft/160.0.8195.19/mac-arm64/chrome-headless-shell-mac-arm64.zip"
+        },
+        "browserVersion": "160.0.8195.19"
       }
     },
     "firefox": {
@@ -1440,6 +1519,19 @@
           "aarch64-darwin": "https://cdn.playwright.dev/builds/firefox/1578/firefox-mac-arm64.zip"
         },
         "browserVersion": "159.0"
+      },
+      "1586": {
+        "hashes": {
+          "x86_64-linux": "sha256-eyieYEqazZ2TZ4E5K6jOtn7KdSmr3UjHuvWIe4ZzvUM=",
+          "aarch64-linux": "sha256-6t24u8wrFczXlxXkvPMIoaseoWuhQ3eCehwtNxvq1lA=",
+          "aarch64-darwin": "sha256-+ztRB17sVfpNV3QyKA1dRwBM7EWFSwCbji5VI3dOUis="
+        },
+        "urls": {
+          "x86_64-linux": "https://cdn.playwright.dev/builds/firefox/1586/firefox-ubuntu-22.04.zip",
+          "aarch64-linux": "https://cdn.playwright.dev/builds/firefox/1586/firefox-ubuntu-22.04-arm64.zip",
+          "aarch64-darwin": "https://cdn.playwright.dev/builds/firefox/1586/firefox-mac-arm64.zip"
+        },
+        "browserVersion": "162.0"
       }
     },
     "webkit": {
@@ -1687,6 +1779,19 @@
           "x86_64-linux": "https://cdn.playwright.dev/builds/webkit/2395/webkit-ubuntu-22.04.zip",
           "aarch64-linux": "https://cdn.playwright.dev/builds/webkit/2395/webkit-ubuntu-22.04-arm64.zip",
           "aarch64-darwin": "https://cdn.playwright.dev/builds/webkit/2395/webkit-mac-15-arm64.zip"
+        },
+        "browserVersion": "27.2"
+      },
+      "2405": {
+        "hashes": {
+          "x86_64-linux": "sha256-qaRXr47w7c+1dye4dDyiWulF+/mkKO/+DqZhCihsz1s=",
+          "aarch64-linux": "sha256-YEwQPyZAoI8Sty+/vB44IuWyzTqGLtT6TCrCIjequD8=",
+          "aarch64-darwin": "sha256-CWPe6tL67+jHRz0KfyVpmQSXzWyoiUTetORxvuP0peQ="
+        },
+        "urls": {
+          "x86_64-linux": "https://cdn.playwright.dev/builds/webkit/2405/webkit-ubuntu-22.04.zip",
+          "aarch64-linux": "https://cdn.playwright.dev/builds/webkit/2405/webkit-ubuntu-22.04-arm64.zip",
+          "aarch64-darwin": "https://cdn.playwright.dev/builds/webkit/2405/webkit-mac-15-arm64.zip"
         },
         "browserVersion": "27.2"
       }
