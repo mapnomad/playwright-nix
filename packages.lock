@@ -269,7 +269,7 @@
       }
     },
     "dotnet": {
-      "latest": "1.65.2",
+      "latest": "1.66.0",
       "versions": {
         "1.59.0": {
           "core": "1.60.0-alpha-1774999321000",
@@ -306,6 +306,10 @@
         "1.65.2": {
           "core": "dotnet-1.65.2",
           "packageHash": "sha256-zOBREGLIzpQfOTxDKfiqD0BGiD5mtaER6AlTQDhx2ME="
+        },
+        "1.66.0": {
+          "core": "dotnet-1.66.0",
+          "packageHash": "sha256-tvnlxlAUde+V0HZ8lSHln0dku3syDLDS5Dqlv3+Iuuc="
         }
       }
     },
@@ -818,6 +822,13 @@
       "ffmpeg": "1013"
     },
     "3c14ce782706e0a5c474a7034e5eafbd4fe0b7a4": {
+      "chromium": "1259",
+      "chromium-headless-shell": "1259",
+      "firefox": "1586",
+      "webkit": "2405",
+      "ffmpeg": "1013"
+    },
+    "dotnet-1.66.0": {
       "chromium": "1259",
       "chromium-headless-shell": "1259",
       "firefox": "1586",
