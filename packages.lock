@@ -453,7 +453,7 @@
       }
     },
     "camoufox": {
-      "latest": "0.5.9",
+      "latest": "0.5.11",
       "versions": {
         "0.4.11": {
           "pypi": "camoufox",
@@ -474,6 +474,11 @@
           "pypi": "camoufox",
           "url": "https://files.pythonhosted.org/packages/f6/aa/d0a0a3eb95a5b22c4b2148cff5bf5eae76acad06bca36958ab1713fba9f2/camoufox-0.5.9.tar.gz",
           "hash": "sha256-jXHxyNNjI+4NLqH9TG3j7kp835W/KWuQuW2QltwvgCw="
+        },
+        "0.5.11": {
+          "pypi": "camoufox",
+          "url": "https://files.pythonhosted.org/packages/20/0f/19fa1bba4166e2298d816fb6a5a4f6d71b0f13cf808f3fe0b5fef835e394/camoufox-0.5.11.tar.gz",
+          "hash": "sha256-4EHp/ZUooDUj7RpR9jkg6avtCrPpJBtzRWfZjenpNEk="
         }
       }
     },
